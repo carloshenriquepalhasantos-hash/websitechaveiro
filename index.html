@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Casa das Chaves Lodi | Chaveiro 24 Horas em Concórdia - SC</title>
+    <meta name="description" content="Chaveiro 24 Horas no Centro de Concórdia - SC. Abertura residencial, automotiva, chaves codificadas, cópias e troca de segredo. Ligue ou chame no WhatsApp: (49) 3442-4909.">
+    
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Configuração personalizada Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            dark: '#0B0F19',
+                            darker: '#070A11',
+                            surface: '#161E31',
+                            surfaceLight: '#1E293B',
+                            amber: '#F59E0B',
+                            amberLight: '#FBBF24',
+                            cyan: '#06B6D4',
+                            cyanLight: '#22D3EE',
+                        }
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 4s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-6px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Estilos customizados complementares para estética industrial e scroll reveal */
+        body {
+            background-color: #0B0F19;
+            color: #F8FAFC;
+            overflow-x: hidden;
+        }
+
+        /* Padrão de grade técnica sutil no fundo */
+        .bg-tech-grid {
+            background-image: 
+                linear-gradient(to right, rgba(6, 182, 212, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(6, 182, 212, 0.04) 1px, transparent 1px);
+            background-size: 36px 36px;
+        }
+
+        /* Glow effects */
+        .glow-amber {
+            box-shadow: 0 0 25px rgba(245, 158, 11, 0.25);
+        }
+        .glow-amber-hover:hover {
+            box-shadow: 0 0 35px rgba(245, 158, 11, 0.45);
+        }
+        .glow-cyan {
+            box-shadow: 0 0 25px rgba(6, 182, 212, 0.2);
+        }
+
+        /* Scroll Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0B0F19;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1E293B;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #F59E0B;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-brand-amber selection:text-brand-dark">
+
+    <!-- Notificação Toast Customizada (Substitui alert()) -->
+    <div id="toast" class="fixed top-24 right-4 z-50 transform translate-x-full opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-brand-surface border border-brand-cyan/40 text-white px-4 py-3 rounded-xl shadow-2xl flex items-center gap-3 backdrop-blur-md">
+            <div class="w-8 h-8 rounded-lg bg-brand-cyan/20 flex items-center justify-center text-brand-cyan shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                </svg>
+            </div>
+            <div>
+                <p id="toast-title" class="text-sm font-semibold text-white">Copiado!</p>
+                <p id="toast-msg" class="text-xs text-slate-300">Número copiado para a área de transferência.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 1. BARRA DE NAVEGAÇÃO FIXA (HEADER) -->
+    <header class="fixed top-0 left-0 right-0 z-40 bg-brand-dark/90 backdrop-blur-lg border-b border-slate-800/80 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                
+                <!-- Logo SVG Customizada -->
+                <a href="#" class="flex items-center gap-3 group focus:outline-none">
+                    <div class="relative w-11 h-11 rounded-xl bg-gradient-to-br from-brand-surface to-brand-darker border border-brand-amber/40 flex items-center justify-center shadow-lg group-hover:border-brand-amber transition-colors">
+                        <!-- Ícone Chave + Escudo SVG -->
+                        <svg class="w-6 h-6 text-brand-amber transform group-hover:rotate-12 transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/>
+                        </svg>
+                        <span class="absolute -top-1 -right-1 flex h-3 w-3">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-3 w-3 bg-emerald-500"></span>
+                        </span>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-display font-extrabold text-lg sm:text-xl tracking-tight text-white leading-none">
+                            Casa das Chaves <span class="text-brand-amber">Lodi</span>
+                        </span>
+                        <div class="flex items-center gap-1.5 mt-1">
+                            <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                            <span class="text-[10px] sm:text-xs font-bold tracking-wider uppercase text-emerald-400">
+                                Plantão 24h Online
+                            </span>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Links de Navegação Desktop -->
+                <nav class="hidden md:flex items-center gap-8">
+                    <a href="#servicos" class="text-sm font-medium text-slate-300 hover:text-brand-amber transition-colors">Serviços</a>
+                    <a href="#simulador" class="text-sm font-medium text-slate-300 hover:text-brand-cyan transition-colors">Orçamento Rápido</a>
+                    <a href="#diferenciais" class="text-sm font-medium text-slate-300 hover:text-brand-amber transition-colors">Diferenciais</a>
+                    <a href="#localizacao" class="text-sm font-medium text-slate-300 hover:text-brand-amber transition-colors">Localização</a>
+                </nav>
+
+                <!-- Botões de Ação Rápida Header -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <a href="tel:+554934424909" class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brand-surface hover:bg-brand-surfaceLight border border-slate-700 text-slate-200 text-sm font-semibold transition-all">
+                        <svg class="w-4 h-4 text-brand-cyan" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+                        </svg>
+                        <span>(49) 3442-4909</span>
+                    </a>
+                    
+                    <a href="https://wa.me/554934424909?text=Ol%C3%A1!%20Preciso%20de%20atendimento%20de%20chaveiro%2024h%20em%20Conc%C3%B3rdia." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brand-amber hover:bg-brand-amberLight text-brand-dark font-display font-bold text-sm shadow-lg glow-amber transition-all transform hover:-translate-y-0.5">
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+                        </svg>
+                        <span>Chamar Agora</span>
+                    </a>
+
+                    <!-- Botão Menu Mobile -->
+                    <button id="mobile-menu-btn" aria-label="Abrir menu" class="md:hidden p-2.5 rounded-xl bg-brand-surface border border-slate-700 text-slate-300 hover:text-white">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menu Mobile Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-brand-surface border-b border-slate-800 px-4 pt-2 pb-5 space-y-2">
+            <a href="#servicos" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-brand-dark hover:text-brand-amber">Serviços Especializados</a>
+            <a href="#simulador" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-brand-dark hover:text-brand-cyan">Orçamento Rápido (WhatsApp)</a>
+            <a href="#diferenciais" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-brand-dark hover:text-brand-amber">Por que escolher a Lodi</a>
+            <a href="#localizacao" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-brand-dark hover:text-brand-amber">Endereço no Centro</a>
+            <div class="pt-2 border-t border-slate-700/60">
+                <a href="tel:+554934424909" class="flex items-center justify-center gap-2 w-full py-3 rounded-xl bg-brand-dark border border-brand-cyan/40 text-brand-cyan font-bold">
+                    <span>Ligar Emergência: (49) 3442-4909</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. HERO SECTION DE ALTA CONVERSÃO -->
+    <section class="relative pt-28 pb-20 lg:pt-36 lg:pb-28 bg-tech-grid overflow-hidden">
+        <!-- Luzes ambientais decorativas -->
+        <div class="absolute top-20 left-1/4 w-96 h-96 bg-brand-amber/10 rounded-full blur-[120px] pointer-events-none"></div>
+        <div class="absolute bottom-10 right-1/4 w-96 h-96 bg-brand-cyan/10 rounded-full blur-[120px] pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Coluna Esquerda: Copy e CTAs -->
+                <div class="lg:col-span-7 text-center lg:text-left space-y-6">
+                    <!-- Badge de Destaque -->
+                    <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-brand-surface border border-brand-amber/30 text-brand-amberLight text-xs sm:text-sm font-semibold shadow-md">
+                        <span class="relative flex h-2.5 w-2.5">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-amber opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-brand-amber"></span>
+                        </span>
+                        <span>Atendimento Imediato em Concórdia e Região • 24 Horas</span>
+                    </div>
+
+                    <!-- Título Principal -->
+                    <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-[3.4rem] text-white leading-[1.15] tracking-tight">
+                        Trancado para fora ou perdeu a chave? <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-amber via-brand-amberLight to-yellow-200">Chegamos rápido até você.</span>
+                    </h1>
+
+                    <!-- Subtítulo -->
+                    <p class="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        Atendimento residencial, comercial e automotivo especializado com base no <strong class="text-white">Centro de Concórdia - SC</strong>. Técnicas de precisão sem danificar sua fechadura ou veículo, dia e noite.
+                    </p>
+
+                    <!-- Botões Principais de CTA -->
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center lg:justify-start gap-4 pt-2">
+                        <!-- CTA WhatsApp -->
+                        <a href="https://wa.me/554934424909?text=Ol%C3%A1%20Casa%20das%20Chaves%20Lodi!%20Estou%20precisando%20de%20atendimento%20de%20chaveiro%20urgente." target="_blank" rel="noopener noreferrer" class="group inline-flex items-center justify-center gap-3 px-7 py-4 rounded-2xl bg-brand-amber hover:bg-brand-amberLight text-brand-dark font-display font-extrabold text-base sm:text-lg shadow-xl glow-amber glow-amber-hover transition-all transform hover:-translate-y-1">
+                            <svg class="w-6 h-6 shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+                            </svg>
+                            <span>Chamar no WhatsApp</span>
+                            <svg class="w-5 h-5 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+                            </svg>
+                        </a>
+
+                        <!-- CTA Ligação Direta -->
+                        <a href="tel:+554934424909" class="inline-flex items-center justify-center gap-3 px-7 py-4 rounded-2xl bg-brand-surface hover:bg-brand-surfaceLight border border-brand-cyan/40 hover:border-brand-cyan text-white font-display font-bold text-base sm:text-lg transition-all">
+                            <svg class="w-5 h-5 text-brand-cyan shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+                            </svg>
+                            <span>Ligar: (49) 3442-4909</span>
+                        </a>
+                    </div>
+
+                    <!-- Prova Social Google Reviews -->
+                    <div class="pt-4 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                        <div class="flex items-center gap-3 bg-brand-surface/80 border border-slate-800 px-4 py-3 rounded-2xl">
+                            <!-- Ícone Google G -->
+                            <div class="w-9 h-9 rounded-xl bg-white/5 flex items-center justify-center shrink-0">
+                                <svg class="w-5 h-5" viewBox="0 0 24 24">
+                                    <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>
+                                    <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z"/>
+                                    <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z"/>
+                                    <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z"/>
+                                </svg>
+                            </div>
+                            <div class="text-left">
+                                <div class="flex items-center gap-1.5">
+                                    <span class="font-display font-extrabold text-white text-base">4,6 / 5,0</span>
+                                    <div class="flex text-brand-amber">
+                                        <!-- 5 estrelas -->
+                                        <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                                        <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                                        <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                                        <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                                        <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                                    </div>
+                                </div>
+                                <p class="text-xs text-slate-400">Baseado em <strong class="text-slate-200">72 avaliações reais</strong> no Google</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Coluna Direita: Painel Visual Industrial / Ilustração Técnica SVG -->
+                <div class="lg:col-span-5">
+                    <div class="relative rounded-3xl overflow-hidden border border-slate-700 shadow-2xl glow-cyan animate-float">
+                        <img src="frente da loja.png" alt="Fachada da Casa das Chaves Lodi em Concórdia" class="w-full h-[420px] sm:h-[480px] object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand-darker via-transparent to-transparent"></div>
+                        <div class="absolute top-4 left-4 flex items-center gap-2 px-3 py-2 rounded-xl bg-brand-dark/90 border border-emerald-400/40 backdrop-blur-md">
+                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                            <span class="text-xs font-bold text-emerald-300">Loja aberta 24 horas</span>
+                        </div>
+                        <div class="absolute bottom-4 left-4 right-4 grid grid-cols-2 gap-3">
+                            <div class="bg-brand-dark/90 backdrop-blur-md border border-slate-700 rounded-2xl p-3.5">
+                                <p class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Atendimento</p>
+                                <p class="font-display font-bold text-brand-amber text-base mt-0.5">Rápido no local</p>
+                            </div>
+                            <div class="bg-brand-dark/90 backdrop-blur-md border border-slate-700 rounded-2xl p-3.5">
+                                <p class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Especialidade</p>
+                                <p class="font-display font-bold text-brand-cyan text-base mt-0.5">Chaves automotivas</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. GRID DE SERVIÇOS ESPECIALIZADOS (6 CARDS) -->
+    <section id="servicos" class="py-20 lg:py-28 bg-brand-darker border-t border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Cabeçalho da Seção -->
+            <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+                <span class="inline-block px-3.5 py-1.5 rounded-full bg-brand-cyan/10 border border-brand-cyan/30 text-brand-cyan text-xs font-bold uppercase tracking-wider mb-4">
+                    Soluções Completas em Chaveiro
+                </span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white tracking-tight">
+                    Serviços Especializados 24 Horas
+                </h2>
+                <p class="mt-4 text-slate-400 text-base sm:text-lg">
+                    Atuamos com ferramentas modernas e precisão técnica para resolver emergências residenciais, comerciais e automotivas em toda Concórdia.
+                </p>
+            </div>
+
+            <!-- Grid 6 Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+                
+                <!-- Card 1: Abertura Emergencial 24h -->
+                <div class="reveal group bg-brand-surface border border-slate-800 hover:border-brand-amber/60 rounded-3xl p-7 transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-brand-amber/15 border border-brand-amber/30 flex items-center justify-center text-brand-amber mb-6 group-hover:scale-110 transition-transform">
+                            <!-- SVG Fechadura / Abertura -->
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                                <path d="M7 11V7a5 5 0 0 1 9.9-1"/>
+                            </svg>
+                        </div>
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-brand-amber/20 text-brand-amber">Plantão 24h</span>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-white mb-3">Abertura Emergencial 24h</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            Abertura rápida de portas residenciais, comerciais e veículos trancados com a chave dentro. Procedimento técnico limpo, sem danificar fechaduras ou lataria.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-800/80">
+                        <a href="https://wa.me/554934424909?text=Ol%C3%A1!%20Preciso%20de%20Abertura%20Emergencial%2024h." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm font-bold text-brand-amber hover:text-brand-amberLight transition-colors">
+                            <span>Solicitar Abertura Agora</span>
+                            <span>→</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Card 2: Chaves Codificadas e Automotivas -->
+                <div class="reveal group bg-brand-surface border border-slate-800 hover:border-brand-cyan/60 rounded-3xl p-7 transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-brand-cyan/15 border border-brand-cyan/30 flex items-center justify-center text-brand-cyan mb-6 group-hover:scale-110 transition-transform">
+                            <!-- SVG Chave Canivete / Chip -->
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <rect x="5" y="11" width="14" height="10" rx="3"/>
+                                <path d="M12 11V3l2.5 2.5M12 6h2"/>
+                                <circle cx="12" cy="16" r="1.5"/>
+                            </svg>
+                        </div>
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-brand-cyan/20 text-brand-cyan">Automotivo</span>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-white mb-3">Chaves Codificadas e Automotivas</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            Confecção, programação e reparo de chaves canivete, chaves com chip transponder, telecomandos originais e troca de carcaças para veículos nacionais e importados.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-800/80">
+                        <a href="https://wa.me/554934424909?text=Ol%C3%A1!%20Gostaria%20de%20or%C3%A7amento%20para%20Chave%20Codificada%20/%20Automotiva." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm font-bold text-brand-cyan hover:text-brand-cyanLight transition-colors">
+                            <span>Consultar Modelo do Veículo</span>
+                            <span>→</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Card 3: Cópias de Chaves em Geral -->
+                <div class="reveal group bg-brand-surface border border-slate-800 hover:border-brand-amber/60 rounded-3xl p-7 transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-brand-amber/15 border border-brand-amber/30 flex items-center justify-center text-brand-amber mb-6 group-hover:scale-110 transition-transform">
+                            <!-- SVG Chaves Duplas -->
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <circle cx="7.5" cy="15.5" r="4.5"/>
+                                <path d="M10.8 12.2L20 3m-3 3l2 2m-4 0l2 2"/>
+                            </svg>
+                        </div>
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-slate-700 text-slate-300">Alta Precisão</span>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-white mb-3">Cópias de Chaves em Geral</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            Duplicação imediata com corte milimétrico: chaves Yale (simples), tetra, multiponto, gorja, pantográficas e chaves especiais para residências e empresas.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-800/80">
+                        <a href="https://wa.me/554934424909?text=Ol%C3%A1!%20Preciso%20fazer%20c%C3%B3pias%20de%20chaves." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm font-bold text-brand-amber hover:text-brand-amberLight transition-colors">
+                            <span>Solicitar Cópia</span>
+                            <span>→</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Card 4: Troca de Segredo e Fechaduras -->
+                <div class="reveal group bg-brand-surface border border-slate-800 hover:border-brand-cyan/60 rounded-3xl p-7 transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-brand-cyan/15 border border-brand-cyan/30 flex items-center justify-center text-brand-cyan mb-6 group-hover:scale-110 transition-transform">
+                            <!-- SVG Escudo / Segurança -->
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                                <path d="M9 12l2 2 4-4"/>
+                            </svg>
+                        </div>
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-brand-cyan/20 text-brand-cyan">Segurança</span>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-white mb-3">Troca de Segredo e Fechaduras</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            Mudou de imóvel ou perdeu suas chaves? Realizamos a unificação e troca de segredo de cilindros, além de instalação e reforço de fechaduras residenciais e comerciais.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-800/80">
+                        <a href="https://wa.me/554934424909?text=Ol%C3%A1!%20Preciso%20de%20troca%20de%20segredo%20ou%20fechadura." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm font-bold text-brand-cyan hover:text-brand-cyanLight transition-colors">
+                            <span>Agendar Atendimento</span>
+                            <span>→</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Card 5: Abertura de Cofres e Cadeados -->
+                <div class="reveal group bg-brand-surface border border-slate-800 hover:border-brand-amber/60 rounded-3xl p-7 transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-brand-amber/15 border border-brand-amber/30 flex items-center justify-center text-brand-amber mb-6 group-hover:scale-110 transition-transform">
+                            <!-- SVG Cofre -->
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <rect x="3" y="3" width="18" height="18" rx="3"/>
+                                <circle cx="12" cy="12" r="3"/>
+                                <path d="M12 9v-2m0 10v-2m3-3h2M7 12h2"/>
+                            </svg>
+                        </div>
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-slate-700 text-slate-300">Especializado</span>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-white mb-3">Abertura de Cofres e Cadeados</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            Destravamento técnico de cofres mecânicos e digitais, gaveteiros, arquivos de escritório e cadeados de alta segurança com total discrição e profissionalismo.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-800/80">
+                        <a href="https://wa.me/554934424909?text=Ol%C3%A1!%20Preciso%20de%20atendimento%20para%20abertura%20de%20cofre%20/%20cadeado." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm font-bold text-brand-amber hover:text-brand-amberLight transition-colors">
+                            <span>Falar com Especialista</span>
+                            <span>→</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Card 6: Controle de Portão Eletrônico -->
+                <div class="reveal group bg-brand-surface border border-slate-800 hover:border-brand-cyan/60 rounded-3xl p-7 transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-brand-cyan/15 border border-brand-cyan/30 flex items-center justify-center text-brand-cyan mb-6 group-hover:scale-110 transition-transform">
+                            <!-- SVG Controle Remoto / Frequência -->
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <rect x="7" y="4" width="10" height="16" rx="3"/>
+                                <circle cx="12" cy="10" r="1.5"/>
+                                <circle cx="12" cy="15" r="1.5"/>
+                                <path d="M5 2a10 10 0 0 1 14 0" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-brand-cyan/20 text-brand-cyan">Eletrônica</span>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-white mb-3">Controle de Portão Eletrônico</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            Cópia, clonagem e codificação de controles remotos para portões eletrônicos residenciais e de condomínios, além de troca de baterias e manutenção.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-800/80">
+                        <a href="https://wa.me/554934424909?text=Ol%C3%A1!%20Gostaria%20de%20fazer%20c%C3%B3pia%20ou%20configurar%20controle%20de%20port%C3%A3o." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm font-bold text-brand-cyan hover:text-brand-cyanLight transition-colors">
+                            <span>Solicitar Controle</span>
+                            <span>→</span>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- GALERIA REAL DOS SERVIÇOS -->
+    <section class="py-20 lg:py-24 bg-brand-dark border-t border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-10 reveal">
+                <div class="max-w-2xl">
+                    <span class="text-xs font-bold uppercase tracking-wider text-brand-amber">Atendimento na prática</span>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white mt-2">Conheça nossos serviços reais</h2>
+                </div>
+                <p class="text-sm text-slate-400 max-w-md">Precisão em fechaduras residenciais e soluções completas para chaves de carros.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-5 reveal">
+                <div class="md:col-span-7 h-[300px] rounded-3xl overflow-hidden border border-slate-800 relative group">
+                    <img src="chave_de_Carros.png" alt="Variedade de chaves automotivas codificadas" class="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105">
+                    <div class="absolute inset-x-0 bottom-0 p-5 bg-gradient-to-t from-brand-darker to-transparent">
+                        <p class="font-display font-bold text-white text-lg">Chaves automotivas codificadas</p>
+                        <p class="text-sm text-slate-300">Confecção, programação e reparo, incluindo modelos como Jeep Compass</p>
+                    </div>
+                </div>
+                <div class="md:col-span-5 grid grid-cols-2 gap-5 h-[300px]">
+                    <div class="rounded-3xl overflow-hidden border border-slate-800 relative group">
+                        <img src="carro.png" alt="Chaves codificadas na prática" class="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105">
+                    </div>
+                    <div class="rounded-3xl overflow-hidden border border-slate-800 relative group">
+                        <img src="carro 2.png" alt="Programação de chave automotiva" class="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105">
+                    </div>
+                </div>
+                <div class="md:col-span-6 rounded-3xl overflow-hidden border border-slate-800 relative group">
+                    <img src="porta.png" alt="Fechadura instalada em porta" class="w-full h-[280px] object-cover transition-transform duration-700 group-hover:scale-105">
+                    <div class="absolute inset-x-0 bottom-0 p-5 bg-gradient-to-t from-brand-darker to-transparent">
+                        <p class="font-display font-bold text-white text-lg">Fechaduras residenciais</p>
+                    </div>
+                </div>
+                <div class="md:col-span-6 rounded-3xl overflow-hidden border border-slate-800 relative group">
+                    <img src="porta 2.png" alt="Fechadura digital moderna" class="w-full h-[280px] object-cover transition-transform duration-700 group-hover:scale-105">
+                    <div class="absolute inset-x-0 bottom-0 p-5 bg-gradient-to-t from-brand-darker to-transparent">
+                        <p class="font-display font-bold text-white text-lg">Instalação e troca de segredo</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. SEÇÃO INTERATIVA: SIMULADOR DE ATENDIMENTO / ORÇAMENTO RÁPIDO -->
+    <section id="simulador" class="py-20 lg:py-28 bg-brand-dark bg-tech-grid border-t border-slate-800/80 relative overflow-hidden">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="bg-gradient-to-br from-brand-surface via-brand-surface to-brand-darker border border-slate-700/80 rounded-3xl p-6 sm:p-10 lg:p-12 shadow-2xl reveal">
+                
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+                    
+                    <!-- Informações Laterais -->
+                    <div class="lg:col-span-5 space-y-4">
+                        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-amber/15 border border-brand-amber/30 text-brand-amber text-xs font-bold uppercase tracking-wider">
+                            Atendimento Expresso
+                        </span>
+                        <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-white leading-tight">
+                            Simulador de Atendimento Rápido
+                        </h2>
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            Selecione o que você precisa e seu bairro em Concórdia. Já preparamos a mensagem pronta para agilizar o deslocamento ou orçamento direto no nosso WhatsApp.
+                        </p>
+
+                        <!-- Box Copiar Telefone -->
+                        <div class="pt-3">
+                            <p class="text-xs text-slate-400 mb-2">Prefere ligar ou salvar o contato?</p>
+                            <div class="flex items-center justify-between bg-brand-dark border border-slate-700 rounded-xl p-3">
+                                <span class="font-display font-bold text-white text-base">(49) 3442-4909</span>
+                                <button type="button" id="copy-phone-btn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-brand-cyan/15 hover:bg-brand-cyan/25 text-brand-cyan text-xs font-bold transition-colors">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                                    </svg>
+                                    <span>Copiar Número</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Formulário Interativo -->
+                    <div class="lg:col-span-7 bg-brand-dark/90 border border-slate-800 rounded-2xl p-6 sm:p-7 space-y-5">
+                        
+                        <!-- Passo 1: Tipo de Urgência -->
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2.5">
+                                1. Qual o tipo de atendimento?
+                            </label>
+                            <div class="grid grid-cols-2 gap-2.5" id="urgency-options">
+                                <button type="button" data-value="Abertura Residencial (Emergência)" class="urgency-btn active-option text-left p-3 rounded-xl border border-brand-amber bg-brand-amber/15 text-white text-xs sm:text-sm font-semibold transition-all">
+                                    🏠 Residencial
+                                </button>
+                                <button type="button" data-value="Abertura Automotiva / Carro Trancado" class="urgency-btn text-left p-3 rounded-xl border border-slate-700 bg-brand-surface/50 text-slate-300 hover:border-slate-500 text-xs sm:text-sm font-semibold transition-all">
+                                    🚗 Automotivo
+                                </button>
+                                <button type="button" data-value="Atendimento Comercial / Empresa" class="urgency-btn text-left p-3 rounded-xl border border-slate-700 bg-brand-surface/50 text-slate-300 hover:border-slate-500 text-xs sm:text-sm font-semibold transition-all">
+                                    🏢 Comercial
+                                </button>
+                                <button type="button" data-value="Cópia ou Chave Codificada" class="urgency-btn text-left p-3 rounded-xl border border-slate-700 bg-brand-surface/50 text-slate-300 hover:border-slate-500 text-xs sm:text-sm font-semibold transition-all">
+                                    🔑 Cópia / Codificada
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Passo 2: Bairro de Concórdia -->
+                        <div>
+                            <label for="bairro-input" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">
+                                2. Qual bairro ou ponto de referência em Concórdia?
+                            </label>
+                            <input type="text" id="bairro-input" placeholder="Ex: Centro, Nazaré, Estados, Salete, Guilherme Reich..." class="w-full px-4 py-3 rounded-xl bg-brand-surface border border-slate-700 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-brand-cyan transition-colors">
+                        </div>
+
+                        <!-- Preview da mensagem -->
+                        <div class="bg-brand-surface/60 border border-slate-800 rounded-xl p-3">
+                            <p class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold mb-1">Prévia da mensagem:</p>
+                            <p id="message-preview" class="text-xs text-slate-300 italic">
+                                "Olá Casa das Chaves Lodi! Preciso de atendimento: Abertura Residencial (Emergência) em Concórdia - SC."
+                            </p>
+                        </div>
+
+                        <!-- Botão Enviar WhatsApp -->
+                        <button type="button" id="send-whatsapp-btn" class="w-full flex items-center justify-center gap-3 py-4 px-6 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-brand-dark font-display font-extrabold text-base shadow-lg transition-all transform hover:-translate-y-0.5">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+                            </svg>
+                            <span>Enviar Solicitação via WhatsApp</span>
+                        </button>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. DIFERENCIAIS E CREDIBILIDADE (4 PILARES) -->
+    <section id="diferenciais" class="py-20 bg-brand-darker border-t border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+                <h2 class="font-display font-extrabold text-3xl text-white">Por que escolher a Casa das Chaves Lodi?</h2>
+                <p class="mt-3 text-slate-400">Tradição, agilidade e confiança comprovada pelos moradores de Concórdia.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                
+                <!-- Pilar 1 -->
+                <div class="reveal bg-brand-surface/70 border border-slate-800 rounded-2xl p-6 text-center">
+                    <div class="w-12 h-12 mx-auto rounded-xl bg-brand-amber/15 text-brand-amber flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <circle cx="12" cy="12" r="10"/>
+                            <path d="M12 6v6l4 2"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-white mb-2">Plantão 24h Real</h3>
+                    <p class="text-sm text-slate-400">Atendimento ininterrupto de segunda a domingo, inclusive madrugadas e feriados.</p>
+                </div>
+
+                <!-- Pilar 2 -->
+                <div class="reveal bg-brand-surface/70 border border-slate-800 rounded-2xl p-6 text-center">
+                    <div class="w-12 h-12 mx-auto rounded-xl bg-brand-cyan/15 text-brand-cyan flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                            <circle cx="12" cy="10" r="3"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-white mb-2">Base no Centro</h3>
+                    <p class="text-sm text-slate-400">Localização estratégica na Rua Atalípio Magarinos para deslocamento ágil a qualquer bairro.</p>
+                </div>
+
+                <!-- Pilar 3 -->
+                <div class="reveal bg-brand-surface/70 border border-slate-800 rounded-2xl p-6 text-center">
+                    <div class="w-12 h-12 mx-auto rounded-xl bg-brand-amber/15 text-brand-amber flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-white mb-2">Precisão Sem Danos</h3>
+                    <p class="text-sm text-slate-400">Equipamentos profissionais modernos para abertura técnica preservando portas e veículos.</p>
+                </div>
+
+                <!-- Pilar 4 -->
+                <div class="reveal bg-brand-surface/70 border border-slate-800 rounded-2xl p-6 text-center">
+                    <div class="w-12 h-12 mx-auto rounded-xl bg-brand-cyan/15 text-brand-cyan flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-white mb-2">Nota 4,6 ★ no Google</h3>
+                    <p class="text-sm text-slate-400">Reconhecida por 72 clientes avaliadores pela rapidez, honestidade e qualidade no serviço.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. LOCALIZAÇÃO E CONTATO -->
+    <section id="localizacao" class="py-20 lg:py-28 bg-brand-dark border-t border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
+                
+                <!-- Card Completo de Informações -->
+                <div class="lg:col-span-5 bg-brand-surface border border-slate-800 rounded-3xl p-7 sm:p-9 flex flex-col justify-between reveal">
+                    <div class="space-y-6">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-brand-amber">Onde Estamos</span>
+                            <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-white mt-1">
+                                Visite nossa loja ou chame a equipe móvel
+                            </h2>
+                        </div>
+
+                        <div class="space-y-5 pt-2">
+                            <!-- Endereço -->
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-xl bg-brand-amber/15 text-brand-amber flex items-center justify-center shrink-0 mt-0.5">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                                        <circle cx="12" cy="10" r="3"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h3 class="font-display font-bold text-white text-sm">Endereço</h3>
+                                    <p class="text-slate-300 text-sm mt-1 leading-relaxed">
+                                        Rua Atalípio Magarinos, 133 - Sl 01<br>
+                                        Centro, Concórdia - SC<br>
+                                        CEP: 89700-007
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Horário -->
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center shrink-0 mt-0.5">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <circle cx="12" cy="12" r="10"/>
+                                        <path d="M12 6v6l4 2"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h3 class="font-display font-bold text-white text-sm">Horário de Funcionamento</h3>
+                                    <p class="text-emerald-400 font-semibold text-sm mt-1">Aberto 24 horas</p>
+                                    <p class="text-slate-400 text-xs">Atendimento de Segunda a Domingo</p>
+                                </div>
+                            </div>
+
+                            <!-- Telefone / WhatsApp -->
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-xl bg-brand-cyan/15 text-brand-cyan flex items-center justify-center shrink-0 mt-0.5">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h3 class="font-display font-bold text-white text-sm">Telefone e WhatsApp</h3>
+                                    <a href="tel:+554934424909" class="text-white hover:text-brand-cyan font-bold text-base mt-1 inline-block transition-colors">
+                                        (49) 3442-4909
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Botão Abrir no Google Maps -->
+                    <div class="pt-8 mt-6 border-t border-slate-800">
+                        <a href="https://www.google.com/maps/search/?api=1&query=Casa+das+Chaves+Lodi+Chaveiro+24+Horas+Rua+Atalipio+Magarinos+133+Concordia+SC" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-2xl bg-brand-cyan hover:bg-brand-cyanLight text-brand-dark font-display font-extrabold text-sm sm:text-base transition-all shadow-lg">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                <path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                                <path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                            </svg>
+                            <span>Abrir Rota no Google Maps</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Mapa Embed Interativo do Centro de Concórdia -->
+                <div class="lg:col-span-7 rounded-3xl overflow-hidden border border-slate-800 bg-brand-surface min-h-[360px] lg:min-h-[450px] relative shadow-xl reveal">
+                    <iframe 
+                        title="Mapa Casa das Chaves Lodi - Centro, Concórdia - SC"
+                        src="https://www.google.com/maps?q=Rua%20Atal%C3%ADpio%20Magarinos,%20133%20-%20Centro,%20Conc%C3%B3rdia%20-%20SC,%2089700-007&output=embed"
+                        class="w-full h-full min-h-[360px] border-0 filter contrast-105 opacity-95"
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                    <!-- Badge Flutuante no Mapa -->
+                    <div class="absolute bottom-4 left-4 right-4 sm:right-auto bg-brand-dark/95 backdrop-blur-md border border-slate-700 px-4 py-3 rounded-2xl shadow-xl flex items-center gap-3">
+                        <span class="w-3 h-3 rounded-full bg-brand-amber animate-ping shrink-0"></span>
+                        <div>
+                            <p class="text-xs font-bold text-white">Casa das Chaves Lodi</p>
+                            <p class="text-[11px] text-slate-400">Centro • Concórdia - SC (Plus Code: QX9G+33)</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. RODAPÉ -->
+    <footer class="bg-brand-darker border-t border-slate-800/80 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                
+                <!-- Marca -->
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-brand-surface border border-brand-amber/30 flex items-center justify-center text-brand-amber">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <p class="font-display font-bold text-white text-base">Casa das Chaves Lodi - Chaveiro 24 Horas</p>
+                        <p class="text-xs text-slate-400">Rua Atalípio Magarinos, 133 - Sl 01 - Centro, Concórdia - SC</p>
+                    </div>
+                </div>
+
+                <!-- Links e Contato -->
+                <div class="flex flex-wrap items-center justify-center gap-6 text-sm text-slate-400">
+                    <a href="#servicos" class="hover:text-white transition-colors">Serviços</a>
+                    <a href="#simulador" class="hover:text-white transition-colors">Orçamento</a>
+                    <a href="#localizacao" class="hover:text-white transition-colors">Localização</a>
+                    <a href="tel:+554934424909" class="text-brand-amber font-semibold hover:underline">(49) 3442-4909</a>
+                </div>
+            </div>
+
+            <div class="mt-8 pt-6 border-t border-slate-800/60 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-2">
+                <p>© 2026 Casa das Chaves Lodi. Todos os direitos reservados.</p>
+                <p>Atendimento Emergencial 24h em Concórdia e Região.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- BOTÃO FLUTUANTE DE WHATSAPP 24H -->
+    <a href="https://wa.me/554934424909?text=Ol%C3%A1%20Casa%20das%20Chaves%20Lodi!%20Preciso%20de%20atendimento%20de%20chaveiro%2024h." 
+       target="_blank" 
+       rel="noopener noreferrer"
+       aria-label="Chamar no WhatsApp 24 Horas"
+       class="fixed bottom-5 right-5 z-50 group flex items-center gap-3 bg-emerald-500 hover:bg-emerald-400 text-brand-dark font-display font-extrabold px-4 py-3.5 sm:px-5 sm:py-4 rounded-full shadow-2xl transition-all duration-300 transform hover:scale-105">
+        <!-- Anel pulsante -->
+        <span class="absolute inset-0 rounded-full bg-emerald-400 animate-ping opacity-25 pointer-events-none"></span>
+        
+        <svg class="w-6 h-6 shrink-0" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+        </svg>
+        <span class="text-sm sm:text-base pr-1">Plantão 24h</span>
+    </a>
+
+    <!-- SCRIPTS DE INTERATIVIDADE -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Menu Mobile Toggle
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileLinks = document.querySelectorAll('.mobile-link');
+
+            if (mobileMenuBtn && mobileMenu) {
+                mobileMenuBtn.addEventListener('click', () => {
+                    mobileMenu.classList.toggle('hidden');
+                });
+
+                mobileLinks.forEach(link => {
+                    link.addEventListener('click', () => {
+                        mobileMenu.classList.add('hidden');
+                    });
+                });
+            }
+
+            // 2. Scroll Reveal Animation (IntersectionObserver)
+            const revealElements = document.querySelectorAll('.reveal');
+            const revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        revealObserver.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.12,
+                rootMargin: '0px 0px -40px 0px'
+            });
+
+            revealElements.forEach(el => revealObserver.observe(el));
+
+            // 3. Simulador de Atendimento / Orçamento Rápido
+            const urgencyButtons = document.querySelectorAll('.urgency-btn');
+            const bairroInput = document.getElementById('bairro-input');
+            const messagePreview = document.getElementById('message-preview');
+            const sendWhatsappBtn = document.getElementById('send-whatsapp-btn');
+
+            let selectedUrgency = 'Abertura Residencial (Emergência)';
+
+            function buildWhatsAppMessage() {
+                const bairro = bairroInput.value.trim();
+                const locationPart = bairro ? ` no bairro ${bairro} (Concórdia - SC)` : ` em Concórdia - SC`;
+                return `Olá Casa das Chaves Lodi! Preciso de atendimento: ${selectedUrgency}${locationPart}.`;
+            }
+
+            function updatePreview() {
+                messagePreview.textContent = `"${buildWhatsAppMessage()}"`;
+            }
+
+            urgencyButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    // Reset estilos
+                    urgencyButtons.forEach(b => {
+                        b.classList.remove('border-brand-amber', 'bg-brand-amber/15', 'text-white');
+                        b.classList.add('border-slate-700', 'bg-brand-surface/50', 'text-slate-300');
+                    });
+
+                    // Ativar selecionado
+                    btn.classList.remove('border-slate-700', 'bg-brand-surface/50', 'text-slate-300');
+                    btn.classList.add('border-brand-amber', 'bg-brand-amber/15', 'text-white');
+
+                    selectedUrgency = btn.getAttribute('data-value');
+                    updatePreview();
+                });
+            });
+
+            bairroInput.addEventListener('input', updatePreview);
+
+            sendWhatsappBtn.addEventListener('click', () => {
+                const text = encodeURIComponent(buildWhatsAppMessage());
+                const whatsappUrl = `https://wa.me/554934424909?text=${text}`;
+                window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+            });
+
+            // 4. Copiar Telefone com Feedback Toast (sem alert())
+            const copyPhoneBtn = document.getElementById('copy-phone-btn');
+            const toast = document.getElementById('toast');
+            let toastTimeout;
+
+            function showToast(title, msg) {
+                document.getElementById('toast-title').textContent = title;
+                document.getElementById('toast-msg').textContent = msg;
+                toast.classList.remove('translate-x-full', 'opacity-0');
+                
+                clearTimeout(toastTimeout);
+                toastTimeout = setTimeout(() => {
+                    toast.classList.add('translate-x-full', 'opacity-0');
+                }, 3500);
+            }
+
+            if (copyPhoneBtn) {
+                copyPhoneBtn.addEventListener('click', () => {
+                    const phoneNumber = '(49) 3442-4909';
+                    const tempInput = document.createElement('input');
+                    tempInput.value = phoneNumber;
+                    document.body.appendChild(tempInput);
+                    tempInput.select();
+                    try {
+                        document.execCommand('copy');
+                        showToast('Telefone Copiado!', 'O número (49) 3442-4909 está pronto para colar.');
+                    } catch (err) {
+                        showToast('Contato', 'Ligue ou adicione: (49) 3442-4909');
+                    }
+                    document.body.removeChild(tempInput);
+                });
+            }
+        });
+    </script>
+</body>
+</html>
